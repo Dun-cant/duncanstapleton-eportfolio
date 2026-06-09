@@ -76,6 +76,7 @@
 			</h1>
 			<span class="job-title block bg-gradient-to-tr from-yellow-500 via-yellow-100 to-yellow-500 bg-clip-text text-transparent text-2xl font-bold uppercase tracking-[.2em] md:text-4xl opacity-0">	
 				{slice.primary.tag_line}
+				<!-- High School Senior -->
 			</span>
 		</div>
 		</div>
