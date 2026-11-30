@@ -11,6 +11,13 @@ Want to quickly get started building your own project with [Prismic][prismic] an
 
 &nbsp;
 
+## Requirements
+
+- Node.js 26
+- npm
+
+The project enforces its Node.js version through `package.json`.
+
 ## 🚀 Quick Start
 
 To start a new project using this starter, run the following commands in your terminal:
