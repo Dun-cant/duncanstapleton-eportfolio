@@ -22,7 +22,7 @@ import Button from '$lib/components/Button.svelte';
 			? 'col-start-1 prose prose-invert prose-slate prose-2xl education-description'
 			: 'col-start-1 prose prose-invert prose-slate prose-2xl'}>
 			{#if isEducationPage}
-				<PrismicRichText field={slice.primary.description} class="text-red-500" />
+				<PrismicRichText field={slice.primary.description} />
 			{:else}
 				<PrismicRichText field={slice.primary.description} />
 			{/if}
