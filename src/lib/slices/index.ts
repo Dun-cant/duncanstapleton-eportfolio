@@ -4,6 +4,7 @@ import Biography from './Biography/index.svelte';
 import Experience from './Experience/index.svelte';
 import Hero from './Hero/index.svelte';
 import ImageBlock from './ImageBlock/index.svelte';
+import Projects from './Projects/index.svelte';
 import RichText from './RichText/index.svelte';
 import TechList from './TechList/index.svelte';
 
@@ -12,6 +13,7 @@ export const components = {
 	experience: Experience,
 	hero: Hero,
 	image_block: ImageBlock,
+	projects: Projects,
 	rich_text: RichText,
 	tech_list: TechList
 };

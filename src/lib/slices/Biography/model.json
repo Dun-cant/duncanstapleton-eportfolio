@@ -41,15 +41,45 @@
             "label": "Button link",
             "placeholder": "",
             "select": null,
-            "allowTargetBlank": true,
-            "allowText": true,
-            "repeat": false
+            "allowTargetBlank": true
           }
         },
         "profile_picture": {
           "type": "Image",
           "config": {
             "label": "Profile picture",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "image_2": {
+          "type": "Image",
+          "config": {
+            "label": "image 2",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "image_3": {
+          "type": "Image",
+          "config": {
+            "label": "image 3",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "image_4": {
+          "type": "Image",
+          "config": {
+            "label": "image 4",
+            "constraint": {},
+            "thumbnails": []
+          }
+        },
+        "image_5": {
+          "type": "Image",
+          "config": {
+            "label": "image 5",
             "constraint": {},
             "thumbnails": []
           }

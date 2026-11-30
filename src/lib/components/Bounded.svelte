@@ -1,6 +1,5 @@
 <script lang="ts">
     import clsx from 'clsx';
-
     export let tag = 'section';
 </script>
 

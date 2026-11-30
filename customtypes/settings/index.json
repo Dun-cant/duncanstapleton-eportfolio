@@ -25,9 +25,7 @@
 								"label": "Link",
 								"placeholder": "",
 								"select": null,
-								"allowTargetBlank": true,
-								"allowText": true,
-								"repeat": false
+								"allowTargetBlank": true
 							}
 						},
 						"label": {
@@ -46,9 +44,7 @@
 					"label": "CTA Link",
 					"placeholder": "",
 					"select": null,
-					"allowTargetBlank": true,
-					"allowText": true,
-					"repeat": false
+					"allowTargetBlank": true
 				}
 			},
 			"cta_label": {
@@ -63,17 +59,26 @@
 				"config": {
 					"label": "Github Link",
 					"placeholder": "",
-					"select": null,
 					"allowTargetBlank": true,
-					"allowText": true,
-					"repeat": false
+					"select": null
 				}
 			},
-			"linkedin": {
-				"type": "Text",
+			"linkedin_link": {
+				"type": "Link",
 				"config": {
 					"label": "LinkedIn Link",
-					"placeholder": ""
+					"placeholder": "",
+					"allowTargetBlank": true,
+					"select": null
+				}
+			},
+			"instagram_link": {
+				"type": "Link",
+				"config": {
+					"label": "Instagram Link",
+					"placeholder": "",
+					"allowTargetBlank": true,
+					"select": null
 				}
 			},
 			"discord": {
@@ -82,9 +87,7 @@
 					"label": "Discord Link",
 					"placeholder": "",
 					"select": null,
-					"allowTargetBlank": true,
-					"allowText": true,
-					"repeat": false
+					"allowTargetBlank": true
 				}
 			}
 		},

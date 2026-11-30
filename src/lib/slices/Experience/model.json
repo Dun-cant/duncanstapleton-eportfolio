@@ -57,6 +57,22 @@
               }
             }
           }
+        },
+        "digital_portfolio": {
+          "type": "Link",
+          "config": {
+            "label": "Digital Portfolio",
+            "placeholder": "",
+            "select": null
+          }
+        },
+        "rainbow_robotics_initiative": {
+          "type": "Link",
+          "config": {
+            "label": "Rainbow Robotics Initiative",
+            "placeholder": "",
+            "select": null
+          }
         }
       },
       "items": {}

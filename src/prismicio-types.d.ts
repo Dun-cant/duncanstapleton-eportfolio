@@ -268,13 +268,24 @@ interface SettingsDocumentData {
 	/**
 	 * LinkedIn Link field in *Settings*
 	 *
-	 * - **Field Type**: Text
+	 * - **Field Type**: Link
 	 * - **Placeholder**: *None*
-	 * - **API ID Path**: settings.linkedin
+	 * - **API ID Path**: settings.linkedin_link
 	 * - **Tab**: Main
-	 * - **Documentation**: https://prismic.io/docs/field#key-text
+	 * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
 	 */
-	linkedin: prismic.KeyTextField;
+	linkedin_link: prismic.LinkField;
+
+	/**
+	 * Instagram Link field in *Settings*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: settings.instagram_link
+	 * - **Tab**: Main
+	 * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+	 */
+	instagram_link: prismic.LinkField;
 
 	/**
 	 * Discord Link field in *Settings*
@@ -389,6 +400,46 @@ export interface BiographySliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/field#image
 	 */
 	profile_picture: prismic.ImageField<never>;
+
+	/**
+	 * image 2 field in *Biography → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: biography.default.primary.image_2
+	 * - **Documentation**: https://prismic.io/docs/field#image
+	 */
+	image_2: prismic.ImageField<never>;
+
+	/**
+	 * image 3 field in *Biography → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: biography.default.primary.image_3
+	 * - **Documentation**: https://prismic.io/docs/field#image
+	 */
+	image_3: prismic.ImageField<never>;
+
+	/**
+	 * image 4 field in *Biography → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: biography.default.primary.image_4
+	 * - **Documentation**: https://prismic.io/docs/field#image
+	 */
+	image_4: prismic.ImageField<never>;
+
+	/**
+	 * image 5 field in *Biography → Default → Primary*
+	 *
+	 * - **Field Type**: Image
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: biography.default.primary.image_5
+	 * - **Documentation**: https://prismic.io/docs/field#image
+	 */
+	image_5: prismic.ImageField<never>;
 }
 
 /**
@@ -486,6 +537,26 @@ export interface ExperienceSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/field#group
 	 */
 	item: prismic.GroupField<Simplify<ExperienceSliceDefaultPrimaryItemItem>>;
+
+	/**
+	 * Digital Portfolio field in *Experience → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: experience.default.primary.digital_portfolio
+	 * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+	 */
+	digital_portfolio: prismic.LinkField;
+
+	/**
+	 * Rainbow Robotics Initiative field in *Experience → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: experience.default.primary.rainbow_robotics_initiative
+	 * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+	 */
+	rainbow_robotics_initiative: prismic.LinkField;
 }
 
 /**
@@ -620,6 +691,48 @@ type ImageBlockSliceVariation = ImageBlockSliceDefault;
 export type ImageBlockSlice = prismic.SharedSlice<'image_block', ImageBlockSliceVariation>;
 
 /**
+ * Primary content in *Projects → Default → Primary*
+ */
+export interface ProjectsSliceDefaultPrimary {
+	/**
+	 * Digital Portfolio field in *Projects → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: projects.default.primary.digital_portfolio
+	 * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+	 */
+	digital_portfolio: prismic.LinkField;
+}
+
+/**
+ * Default variation for Projects Slice
+ *
+ * - **API ID**: `default`
+ * - **Description**: Default
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type ProjectsSliceDefault = prismic.SharedSliceVariation<
+	'default',
+	Simplify<ProjectsSliceDefaultPrimary>,
+	never
+>;
+
+/**
+ * Slice variation for *Projects*
+ */
+type ProjectsSliceVariation = ProjectsSliceDefault;
+
+/**
+ * Projects Shared Slice
+ *
+ * - **API ID**: `projects`
+ * - **Description**: Projects
+ * - **Documentation**: https://prismic.io/docs/slice
+ */
+export type ProjectsSlice = prismic.SharedSlice<'projects', ProjectsSliceVariation>;
+
+/**
  * Primary content in *RichText → Default → Primary*
  */
 export interface RichTextSliceDefaultPrimary {
@@ -632,6 +745,26 @@ export interface RichTextSliceDefaultPrimary {
 	 * - **Documentation**: https://prismic.io/docs/field#rich-text-title
 	 */
 	content: prismic.RichTextField;
+
+	/**
+	 * Digital Portfolio field in *RichText → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: rich_text.default.primary.digital_portfolio
+	 * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+	 */
+	digital_portfolio: prismic.LinkField;
+
+	/**
+	 * Rainbow Robotics Initiative field in *RichText → Default → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: rich_text.default.primary.rainbow_robotics_initiative
+	 * - **Documentation**: https://prismic.io/docs/field#link-content-relationship
+	 */
+	rainbow_robotics_initiative: prismic.LinkField;
 }
 
 /**
@@ -775,6 +908,10 @@ declare module '@prismicio/client' {
 			ImageBlockSliceDefaultPrimary,
 			ImageBlockSliceVariation,
 			ImageBlockSliceDefault,
+			ProjectsSlice,
+			ProjectsSliceDefaultPrimary,
+			ProjectsSliceVariation,
+			ProjectsSliceDefault,
 			RichTextSlice,
 			RichTextSliceDefaultPrimary,
 			RichTextSliceVariation,

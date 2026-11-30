@@ -4,10 +4,13 @@
     import * as THREE from 'three';
     import gsap from 'gsap';
     import { elasticOut } from 'svelte/easing';
+    import { goto } from '$app/navigation';
 
     export let position: [number, number, number] = [0,0,0];
     export let geometry: THREE.BufferGeometry = new THREE.IcosahedronGeometry(3);
     export let rate = 0.5;
+    export let color = 0xff0000;
+    export let destination = '';
 
     const soundeEffects = [
         new Audio('/sounds/hit1.ogg'),
@@ -17,25 +20,15 @@
 
     let visable = false;
 
-    const material = new THREE.MeshStandardMaterial();
-
-	const materialParams = [
-		{ color: 0xff0000, roughness: 0 },
-		{ color: 0xffa500, roughness: 0.4 },
-		// { color: 0xffff00, roughness: 0.1 },
-		{ color: 0x008000, roughness: 0.1 },
-		{ color: 0x0000ff, roughness: 0.1 },
-		{ color: 0x4b0082, roughness: 0, metalness: 0.5 },
-		{ color: 0xee82ee, roughness: 0.1, metalness: 0.5 }
-	];
-
-    function getRandomMaterial(){
-        return new THREE.MeshStandardMaterial(gsap.utils.random(materialParams));
-    }
+    const material = new THREE.MeshStandardMaterial({
+        color,
+        transparent: true,
+        opacity: 1
+    });
 
     function handleClick(event: MouseEvent) {
         gsap.utils.random(soundeEffects).play();
-        if('object' in event && event.object instanceof THREE.Mesh) {
+        if ('object' in event && event.object instanceof THREE.Mesh) {
             gsap.to(event.object.rotation, {
                 x: `+=${gsap.utils.random(0, 3)}`,
                 y: `+=${gsap.utils.random(0, 3)}`,
@@ -43,10 +36,28 @@
                 duration: 1.3,
                 ease: 'elastic.out(.7,0.3)',
                 yoyo: true
+            });
 
-            })
-            
-            event.object.material = getRandomMaterial();
+            if (event.object.material instanceof THREE.MeshStandardMaterial) {
+                const meshMaterial = event.object.material;
+                gsap.killTweensOf(meshMaterial);
+
+                gsap.timeline({ overwrite: true })
+                    .to(meshMaterial, {
+                        opacity: 0.08,
+                        duration: 0.25,
+                        ease: 'power2.out'
+                    })
+                    .to(meshMaterial, {
+                        opacity: 1,
+                        duration: 1.8,
+                        ease: 'power2.inOut'
+                    });
+            }
+        }
+
+        if (destination) {
+            window.setTimeout(() => goto(destination), 180);
         }
     }
 
@@ -75,7 +86,7 @@
             {visable} 
             {geometry} 
             in={bounce}
-            material={getRandomMaterial()}
+            material={material}
             interactive
             on:click={handleClick}
         ></Threlte.Mesh>
